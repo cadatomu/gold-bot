@@ -38,6 +38,11 @@ notebooks/.ipynb_checkpoints/
 # Circuit breaker state (runtime, not config)
 circuit_breaker_state.json
 
+# SearchBot — runtime state y sesión sensible de Facebook (cookies)
+fb_state.json
+*.db
+data/searchbot_state.db
+
 # OS
 .DS_Store
 Thumbs.db
