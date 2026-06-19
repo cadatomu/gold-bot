@@ -3,7 +3,8 @@
 #
 # Fuentes disponibles:
 #   - websearch     : DuckDuckGo, sin API key. Acota con "site:" en la query.
-#   - mercadolibre  : API pública MX (productos e inmuebles). Token opcional.
+#   - mercadolibre  : API pública MX (productos e inmuebles). Token opcional/auto-refresh.
+#   - realestate    : Inmuebles MX (Inmuebles24, Lamudi, Vivanuncios...). Sin llaves.
 #   - facebook      : Marketplace (frágil, requiere Playwright + login). Úsalo bajo tu riesgo.
 
 interval_min: 30            # cada cuánto repetir todas las búsquedas
@@ -11,10 +12,11 @@ fb_city: mexico-city        # ciudad de Facebook Marketplace (slug de la URL)
 notify_cycle_summary: true  # mandar resumen al final de cada ciclo
 
 searches:
-  # 1) Casas/deptos en renta — portales inmobiliarios vía búsqueda web
-  - query: "casa en renta 3 recamaras site:inmuebles24.com"
-    sources: [websearch]
+  # 1) Casas/deptos en renta — fuente dedicada (varios portales MX a la vez)
+  - query: "casa en renta 3 recamaras"
+    sources: [realestate]
     location: "Guadalajara"
+    max_price: 18000
     limit: 15
 
   # 2) Renta en MercadoLibre Inmuebles

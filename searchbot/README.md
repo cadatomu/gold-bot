@@ -12,7 +12,8 @@ búsqueda web general.
 | Fuente         | Llaves         | Estado    | Notas                                                        |
 |----------------|----------------|-----------|--------------------------------------------------------------|
 | `websearch`    | ninguna        | ✅ estable | DuckDuckGo. Acota con `site:inmuebles24.com` en la query.    |
-| `mercadolibre` | opcional token | ✅ / ⚠️    | API pública MX (productos e inmuebles). A veces pide token.  |
+| `realestate`   | ninguna        | ✅ estable | Inmuebles MX en varios portales (Inmuebles24, Lamudi, Vivanuncios...). |
+| `mercadolibre` | opcional token | ✅ / ⚠️    | API pública MX (productos e inmuebles). Auto-refresh de token. |
 | `facebook`     | login Playwright | ⚠️ frágil | Marketplace. Va **contra los TOS de Meta**; úsalo bajo tu riesgo. |
 
 ## Instalación
@@ -53,6 +54,25 @@ python -m searchbot.main --once
 
 # Loop continuo (repite cada interval_min). Responde a /status en Telegram.
 python -m searchbot.main
+```
+
+## MercadoLibre con token (opcional, evita 403)
+
+Si una búsqueda de MercadoLibre devuelve 401/403, configura OAuth:
+
+```bash
+export MELI_CLIENT_ID=...        # de https://developers.mercadolibre.com.mx
+export MELI_CLIENT_SECRET=...
+python -m searchbot.scripts.meli_token --auth-url     # abre, autoriza, copia ?code=
+python -m searchbot.scripts.meli_token --code <CODE>  # imprime ACCESS y REFRESH
+```
+Pega `MELI_ACCESS_TOKEN` y `MELI_REFRESH_TOKEN` en `.env`. Con `CLIENT_ID/SECRET`
++ `REFRESH`, el bot **refresca el token solo** cuando caduca.
+
+## Tests
+
+```bash
+python -m pytest searchbot/tests/ -q     # 19 tests, sin tocar la red
 ```
 
 ## Facebook Marketplace (opcional)

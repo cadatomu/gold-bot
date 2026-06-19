@@ -50,6 +50,7 @@ class Telegram:
             "mercadolibre": "🛒 MercadoLibre",
             "facebook": "📘 Facebook",
             "websearch": "🌐 Web",
+            "realestate": "🏠 Inmueble",
         }.get(item.source, item.source)
         lines = [f"{src} — <b>{_esc(item.title)}</b>"]
         if item.price is not None:
